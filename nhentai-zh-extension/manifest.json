@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "nhentai 中文版快查 · 原生右键菜单",
+  "version": "1.1.0",
+  "description": "把「搜标题（日文优先）」「搜作者」加进浏览器原生右键菜单，配合 nhentai-zh-helper 用户脚本使用",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["https://nhentai.net/*", "https://qy0.ru/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "nhentai 中文版快查" },
+  "content_scripts": [
+    {
+      "matches": ["https://nhentai.net/*", "https://qy0.ru/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["nhzh.user.js"],
+      "matches": ["https://nhentai.net/*", "https://qy0.ru/*"]
+    }
+  ]
+}
