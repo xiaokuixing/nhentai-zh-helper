@@ -18,9 +18,21 @@
 
 ### 1. 用户脚本（必需）
 
-1. 浏览器装 [Tampermonkey](https://www.tampermonkey.net/)
-2. Tampermonkey → 添加新脚本 → 全选删掉 → 粘贴 `nhentai-zh-helper.user.js` → 保存
-3. 首次安装会请求 `nhentai.net` 和 `qy0.ru` 两个域名的权限，选「总是允许」
+**推荐：直接从 URL 安装**（手机上也能用，不用复制代码）
+
+在浏览器地址栏打开下面这个链接，Tampermonkey 会拦截成安装页：
+
+```
+https://raw.githubusercontent.com/xiaokuixing/nhentai-zh-helper/main/nhentai-zh-helper.user.js
+```
+
+也可以在 Tampermonkey 面板里：**☰ → 实用工具 → 从 URL 导入**，粘贴同一个地址。
+
+脚本头部已声明 `@updateURL` / `@downloadURL`，装好之后 Tampermonkey 会自动检查更新（默认每 24 小时一次，也可以手动点「检查脚本更新」），不需要再手动粘贴。
+
+**手动安装**：Tampermonkey → 添加新脚本 → 全选删掉 → 粘贴 `nhentai-zh-helper.user.js` → 保存。
+
+首次安装会请求 `nhentai.net` 和 `qy0.ru` 两个域名的权限，选「总是允许」，否则自动点排序不生效。
 
 ### 2. 浏览器扩展（可选，仅桌面 Chromium）
 
@@ -34,6 +46,8 @@ Firefox 需要改 manifest（MV3 的 `service_worker` 在 Firefox 上不生效�
 ### 3. 手机 / 平板
 
 安卓 Chrome 不支持扩展，需用 **Firefox for Android** 或 **Edge for Android**（2025-03 起内置扩展商店，可装篡改猴）。
+
+装好篡改猴后，直接在手机浏览器打开上面那个 raw 链接即可安装，之后版本更新会自动跟进。
 
 脚本已做触屏适配：按钮最小 40px、封面按钮 30px、输入框 16px 防 iOS 聚焦缩放。长按菜单接管后，系统「保存图片」菜单会被替换，所以菜单里固定有一条「打开图片」，跳到原图后长按即可保存。
 
@@ -82,6 +96,7 @@ nhentai-zh-extension/
 
 ## 更新记录
 
+- **5.2.3** 仓库改为公开，脚本加 `@updateURL` / `@downloadURL`，支持从 raw 链接安装与自动更新
 - **5.2.2** 前缀清洗改为「只删漫展号和汉化组」，`[社团 (作者)]` 原样保留；设置里可关闭
 - **5.2.1** 新增漫展号识别（`C99` / `C104` / `COMITIA` / `コミティア` / `例大祭`），任意位置命中即删
 - **5.2.0** 安卓触屏长按菜单；`getText()` 增加 GM → fetch 降级，修复移动端翻译一直失败

@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         nhentai 中文版快查
 // @namespace    wb.tools.nhzh
-// @version      5.2.2
+// @version      5.2.3
 // @description  先用 nhentai v2 接口在站内找中文版（页数比对），找不到再去中文站；日文标题优先、无日文标题自动翻译；桌面原生右键菜单 / 安卓长按菜单
 // @match        https://nhentai.net/*
 // @match        https://qy0.ru/*
+// @updateURL    https://raw.githubusercontent.com/xiaokuixing/nhentai-zh-helper/main/nhentai-zh-helper.user.js
+// @downloadURL  https://raw.githubusercontent.com/xiaokuixing/nhentai-zh-helper/main/nhentai-zh-helper.user.js
 // @run-at       document-idle
 // @grant        GM_getValue
 // @grant        GM_setValue
